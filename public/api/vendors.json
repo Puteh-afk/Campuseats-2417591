@@ -1,8 +1,8 @@
 [
   {
     "id": "my-restaurant",
-    "name": "Your Restaurant Name",
-    "location": "Mahallah ..., Block ...",
+    "name": "Selera Kampung",
+    "location": "Mahallah Zubair, Block A, Ground Floor",
     "openHours": "7:00 am - 10:00 pm",
     "isOpen": true,
     "menu": [
