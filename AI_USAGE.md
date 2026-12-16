@@ -26,3 +26,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked: Asked for a step-by-step explanation of how to refactor Week 3 state into `useLocalStorage`, `useVendors`, and `CartProvider`, plus how to wire React Router v8 routes and `useSearchParams` for my Digit 1 category filter.
 - What I kept or changed: Kept the custom hooks structure (`useLocalStorage`, `useVendors`, `useCart`) and the route table in `App.jsx`. Integrated `useSearchParams` into `MenuList.jsx` so `?cat=` updates when filtering categories.
 - One thing the AI got wrong: Initially needed to ensure `CartPage.jsx` was moved from `src/components/` to `src/pages/` so the import paths to `CartItem` and `CheckoutForm` pointed to `../components/`.
+
+## Week 5
+- Tools used: Gemini
+- What I asked: Asked for help setting up Firebase Authentication (`firebase.js`, `AuthProvider`, `useAuth`, `LoginPage`, `RegisterPage`, and `ProtectedRoute`), updating `MenuList.jsx` for my Digit 1 persistent category preference, and troubleshooting a Vite import error.
+- What I kept or changed: Kept the `AuthProvider` context setup, friendly error messages in `authErrors.js`, `ProtectedRoute` redirect flow, and `ce-category-<uid>` `localStorage` persistence in `MenuList.jsx`, adjusting the files to fit my existing Week 4 codebase.
+- One thing the AI got wrong: I ran into a Vite 500 import error because `AuthProvider.jsx` wasn't in `src/context/` yet, so I had to create and save it in the right folder manually.
