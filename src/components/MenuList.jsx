@@ -1,35 +1,51 @@
+import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
+import { useAuth } from '../hooks/useauth.js'
+import { useLocalStorage } from '../hooks/useLocalStorage.js'
 
-function MenuList({ vendor }) {
+function UserMenuList({ vendor, user }) {
   const { addToCart } = useCart()
   const [searchParams, setSearchParams] = useSearchParams()
 
-  const menu = vendor.menu || []
-  const selectedCat = searchParams.get('cat') || 'All'
+  // Signed-in users persist under ce-category-<uid>; guests do not save
+  const [savedCat, setSavedCat] = useLocalStorage(
+    user ? `ce-category-${user.uid}` : 'ce-category-guest',
+    'All'
+  )
+  const [guestCat, setGuestCat] = useState('All')
 
-  // Extract unique categories from the vendor's menu
+  const menu = vendor.menu || []
   const categories = ['All', ...new Set(menu.map((item) => item.category))]
 
-  // Filter menu based on ?cat= in the URL
+  const preferredCat = user ? savedCat : guestCat
+  const rawCat = searchParams.get('cat') || preferredCat
+  const selectedCat = categories.includes(rawCat) ? rawCat : 'All'
+
   const visibleMenu =
     selectedCat === 'All'
       ? menu
       : menu.filter((item) => item.category === selectedCat)
 
   function handleSelectCategory(cat) {
-    if (cat === 'All') {
-      setSearchParams({}) // clears ?cat= so URL is clean
+    if (user) {
+      setSavedCat(cat)
     } else {
-      setSearchParams({ cat }) // sets ?cat=Drinks, etc.
+      setGuestCat(cat)
+    }
+
+    if (cat === 'All') {
+      setSearchParams({})
+    } else {
+      setSearchParams({ cat })
     }
   }
 
   return (
     <section>
       <h2>{vendor.name} — Menu</h2>
+      {vendor.description && <p className="muted">{vendor.description}</p>}
 
-      {/* B4 Personal Feature (Digit 1): Category filter buttons synced with URL ?cat= */}
       <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
         {categories.map((cat) => {
           const isActive = selectedCat === cat
@@ -40,8 +56,9 @@ function MenuList({ vendor }) {
               onClick={() => handleSelectCategory(cat)}
               className="btn"
               style={{
+                width: 'auto',
                 background: isActive ? '#0b6e4f' : '#e4e7eb',
-                color: isActive ? '#fff' : '#111'
+                color: isActive ? '#fff' : '#111',
               }}
             >
               {cat}
@@ -58,6 +75,11 @@ function MenuList({ vendor }) {
                 {item.name} {item.popular && <span className="badge">Popular</span>}
               </h4>
               <p className="muted">{item.category}</p>
+              {item.description && (
+                <p style={{ fontSize: '0.9rem', margin: '0.25rem 0' }}>
+                  {item.description}
+                </p>
+              )}
               <p><strong>RM {item.price.toFixed(2)}</strong></p>
             </div>
             <button
@@ -73,6 +95,11 @@ function MenuList({ vendor }) {
       </div>
     </section>
   )
+}
+
+function MenuList({ vendor }) {
+  const { user } = useAuth()
+  return <UserMenuList key={user ? user.uid : 'guest'} vendor={vendor} user={user} />
 }
 
 export default MenuList
