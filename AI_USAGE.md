@@ -38,3 +38,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Step-by-step help with the Week 6 Firestore lab: services layer, live onSnapshot reads, saving and tracking orders, change/cancel order, and my Digit 1 category filter using a Firestore where() query.
 - What I kept or changed: Kept the services and hooks structure. Adjusted it to my code (lowercase useauth.js, my existing MenuList, my Week 5 saved-category code) and added .env to .gitignore.
 - One thing the AI got wrong: It told me to "add" a new import in orders.js, which created a duplicate import and a Vite error. I deleted the old import line and kept one.
+
+## Week 7
+- Tool(s): Claude
+- What I asked for: Step-by-step help with the Week 7 lab: user profiles and roles (student, vendor, admin), a role-based route guard, vendor application with admin approval, a vendor dashboard with live orders and a menu manager, Firestore Security Rules, and testing the rules in the Rules Playground. For my Digit 1 feature, I asked how vendors can set each item's category from the dashboard.
+- What I kept or changed: Kept the structure (users.js, useSubscription, RoleRoute, dashboard components) and the completed rules for orders. Adapted them to my code: lowercase useauth.js, my existing MenuList and category filter, and the Week 6 services. I turned the category field in MenuManager into a dropdown that also lets the vendor change an existing item's category. I added vendorOwnerUid to the items built in MenuList so orders reach the vendor.
+- One thing the AI got wrong: It sent me to the "Develop & Test" button for the Rules Playground, but that only opens the Emulator Suite dialog. I found the real Rules Playground by scrolling the Rules page. It also first missed that my MenuList builds its own items for the category filter, so orders had no vendorOwnerUid and nothing showed on the vendor dashboard until I added the field there.
