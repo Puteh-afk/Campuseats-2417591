@@ -3,6 +3,7 @@ import { useState } from 'react'
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman',
 'Zubair']
 
+
 // A plain function: values in, errors object out. Empty object = valid.
 function validate(values) {
  const errors = {}
@@ -18,8 +19,8 @@ function validate(values) {
   }
   return errors
 }
-function CheckoutForm({ onPlaceOrder }) {
- const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
+function CheckoutForm({ defaultName = '', onPlaceOrder }) {
+ const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' })
  const [errors, setErrors] = useState({})
 
  // One handler for every input: the input's name matches a key in values.
