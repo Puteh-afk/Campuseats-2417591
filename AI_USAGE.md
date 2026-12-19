@@ -32,3 +32,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked: Asked for help setting up Firebase Authentication (`firebase.js`, `AuthProvider`, `useAuth`, `LoginPage`, `RegisterPage`, and `ProtectedRoute`), updating `MenuList.jsx` for my Digit 1 persistent category preference, and troubleshooting a Vite import error.
 - What I kept or changed: Kept the `AuthProvider` context setup, friendly error messages in `authErrors.js`, `ProtectedRoute` redirect flow, and `ce-category-<uid>` `localStorage` persistence in `MenuList.jsx`, adjusting the files to fit my existing Week 4 codebase.
 - One thing the AI got wrong: I ran into a Vite 500 import error because `AuthProvider.jsx` wasn't in `src/context/` yet, so I had to create and save it in the right folder manually.
+
+## Week 6
+- Tool(s): Claude
+- What I asked for: Step-by-step help with the Week 6 Firestore lab: services layer, live onSnapshot reads, saving and tracking orders, change/cancel order, and my Digit 1 category filter using a Firestore where() query.
+- What I kept or changed: Kept the services and hooks structure. Adjusted it to my code (lowercase useauth.js, my existing MenuList, my Week 5 saved-category code) and added .env to .gitignore.
+- One thing the AI got wrong: It told me to "add" a new import in orders.js, which created a duplicate import and a Vite error. I deleted the old import line and kept one.
