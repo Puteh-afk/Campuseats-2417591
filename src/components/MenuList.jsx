@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useauth.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { useMenuByCategory } from '../hooks/useMenuByCategory.js'
 
 function UserMenuList({ vendor, user }) {
   const { addToCart } = useCart()
@@ -22,10 +23,9 @@ function UserMenuList({ vendor, user }) {
   const rawCat = searchParams.get('cat') || preferredCat
   const selectedCat = categories.includes(rawCat) ? rawCat : 'All'
 
-  const visibleMenu =
-    selectedCat === 'All'
-      ? menu
-      : menu.filter((item) => item.category === selectedCat)
+    // The filter now happens in Firestore: a new query whenever selectedCat changes.
+  const { items, loading, error } = useMenuByCategory(vendor.id, selectedCat)
+  const visibleMenu = items.map((item) => ({ ...item, vendorName: vendor.name }))
 
   function handleSelectCategory(cat) {
     if (user) {
@@ -66,6 +66,9 @@ function UserMenuList({ vendor, user }) {
           )
         })}
       </div>
+
+      {loading && <p className="muted">Loading…</p>}
+      {error && <p className="field-error" role="alert">{error}</p>}
 
       <div className="menu-grid">
         {visibleMenu.map((item) => (
